@@ -1,0 +1,13 @@
+{
+  "name": "clima-openweather-v2",
+  "version": "1.0.0",
+  "description": "Aplicación del clima neón usando OpenWeatherMap API",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
