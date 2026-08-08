@@ -1,10 +1,15 @@
-const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY;
-
-
 const input = document.getElementById("cityInput");
 const button = document.getElementById("searchBtn");
 const result = document.getElementById("weatherResult");
 
+
+// Frases de carga variadas, para que no sea siempre el mismo "Cargando...".
+const frasesCarga = [
+    "🔭 Rastreando el cielo...",
+    "🌪️ Consultando las nubes...",
+    "📡 Sintonizando el clima...",
+    "🌡️ Midiendo la temperatura..."
+];
 
 
 button.addEventListener("click", buscarClima);
@@ -40,8 +45,18 @@ async function buscarClima(){
 
 
 
-    const url = 
-    `https://api.openweathermap.org/data/2.5/weather?q=${ciudad}&units=metric&lang=es&appid=${API_KEY}`;
+    // Antes: fetch directo a OpenWeatherMap con la key en el navegador.
+    // Ahora: le pedimos a NUESTRO backend (api/weather.js), que es el único
+    // que conoce la API key. El navegador nunca la ve.
+    const url = `/api/weather?city=${encodeURIComponent(ciudad)}`;
+
+
+    const frase = frasesCarga[Math.floor(Math.random() * frasesCarga.length)];
+
+    result.innerHTML = `<p class="cargando">${frase}</p>`;
+
+    button.disabled = true;
+    input.disabled = true;
 
 
 
@@ -58,7 +73,7 @@ async function buscarClima(){
 
         if(datos.cod !== 200){
 
-            throw new Error("Ciudad no encontrada");
+            throw new Error(datos.message || "Ciudad no encontrada");
 
         }
 
@@ -73,7 +88,7 @@ async function buscarClima(){
 
         result.innerHTML = `
 
-        <div class="card-clima">
+        <div class="card-clima card-clima--error">
 
         <h3>
         ❌ ${error.message}
@@ -83,6 +98,11 @@ async function buscarClima(){
 
         `;
 
+
+    }finally{
+
+        button.disabled = false;
+        input.disabled = false;
 
     }
 

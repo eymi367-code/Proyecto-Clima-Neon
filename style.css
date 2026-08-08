@@ -3,6 +3,17 @@
 }
 
 
+:root{
+
+    --morado:#a855f7;
+
+    --azul:#3b82f6;
+
+    --rosa:#d6009c;
+
+}
+
+
 body{
 
     min-height:100vh;
@@ -13,7 +24,10 @@ body{
 
     align-items:center;
 
-    background:#020617;
+    background:
+    radial-gradient(circle at 20% 15%, rgba(168,85,247,0.12), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(214,0,156,0.12), transparent 55%),
+    #020617;
 
     font-family:Arial, sans-serif;
 
@@ -26,7 +40,7 @@ body{
 
     width:90%;
 
-    max-width:500px;
+    max-width:440px;
 
     text-align:center;
 
@@ -35,13 +49,42 @@ body{
 
 h1{
 
-    color:#00eaff;
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:1.6rem;
+
+    letter-spacing:0.02em;
+
+    color:var(--morado);
 
     text-shadow:
-    0 0 10px #00eaff,
-    0 0 20px #00eaff;
+    0 0 10px var(--morado),
+    0 0 20px var(--morado);
 
-    margin-bottom:30px;
+    margin-bottom:8px;
+
+}
+
+
+.clima-container::after{
+
+    content:"";
+
+    display:block;
+
+    width:80px;
+
+    height:3px;
+
+    margin:0 auto 28px;
+
+    border-radius:999px;
+
+    background:linear-gradient(90deg, var(--morado), var(--azul), var(--rosa));
 
 }
 
@@ -59,56 +102,117 @@ h1{
 
     flex:1;
 
-    padding:15px;
+    padding:14px 16px;
 
-    background:black;
+    background:rgba(0,0,0,0.6);
 
-    border:2px solid #00eaff;
+    border:2px solid var(--azul);
 
     color:white;
 
     border-radius:10px;
+
+    font-size:1rem;
+
+    transition:box-shadow 0.2s ease, border-color 0.2s ease;
+
+}
+
+
+.search-box input:focus{
+
+    outline:none;
+
+    border-color:var(--azul);
+
+    box-shadow:0 0 12px rgba(59,130,246,0.6);
 
 }
 
 
 .search-box input::placeholder{
 
-    color:white;
+    color:rgba(255,255,255,0.55);
 
 }
 
 
 .search-box button{
 
-    width:55px;
+    width:52px;
 
     border:none;
 
     border-radius:10px;
 
-    background:#00eaff;
+    background:var(--azul);
+
+    color:white;
 
     cursor:pointer;
+
+    transition:box-shadow 0.2s ease, transform 0.15s ease;
+
+}
+
+
+.search-box button:hover{
+
+    box-shadow:0 0 14px rgba(59,130,246,0.6);
+
+    transform:translateY(-1px);
 
 }
 
 
 .card-clima{
 
-    margin-top:30px;
+    margin-top:28px;
 
     background:#071426;
 
-    border:2px solid #00eaff;
+    border:2px solid var(--rosa);
 
-    border-radius:20px;
+    border-radius:18px;
 
-    padding:25px;
+    padding:24px 22px;
 
-    box-shadow:
+    box-shadow:0 0 15px rgba(214,0,156,0.5);
 
-    0 0 15px #00eaff;
+    animation:aparecer 0.25s ease-out;
+
+}
+
+
+@keyframes aparecer{
+
+    from{ opacity:0; transform:translateY(6px); }
+
+    to{ opacity:1; transform:translateY(0); }
+
+}
+
+
+.card-clima h2{
+
+    font-size:1.15rem;
+
+    font-weight:600;
+
+    margin-bottom:4px;
+
+}
+
+
+.card-clima h3{
+
+    font-size:0.95rem;
+
+    font-weight:400;
+
+    color:rgba(255,255,255,0.75);
+
+    text-transform:capitalize;
 
 }
 
@@ -117,29 +221,50 @@ h1{
 
     font-size:80px;
 
+    filter:drop-shadow(0 0 8px rgba(168,85,247,0.5));
+
 }
 
 
 .temp{
 
-    font-size:45px;
+    font-size:44px;
 
     font-weight:bold;
+
+    color:var(--azul);
+
+    text-shadow:0 0 10px rgba(59,130,246,0.6);
+
+    margin:6px 0;
 
 }
 
 
 .close-btn{
 
-    margin-top:15px;
+    margin-top:16px;
 
-    background:#ff0055;
+    background:transparent;
 
-    border:none;
+    border:1.5px solid #ff0055;
 
-    padding:10px 20px;
+    padding:9px 22px;
 
     border-radius:10px;
+
+    color:#ff0055;
+
+    cursor:pointer;
+
+    transition:background 0.2s ease, color 0.2s ease;
+
+}
+
+
+.close-btn:hover{
+
+    background:#ff0055;
 
     color:white;
 
